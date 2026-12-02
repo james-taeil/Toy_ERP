@@ -1,0 +1,25 @@
+# Build output
+build/
+.gradle/
+out/
+target/
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.log
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Secrets and local settings: never commit these
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.properties
+application-secret.yml
+*.pem
+*.key
