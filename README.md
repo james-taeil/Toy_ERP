@@ -815,7 +815,7 @@ Toy_ERP/
 │  └─ pull_request_template.md    PR 템플릿
 ├─ docs/
 │  ├─ workflow.md                 진행 방식과 핑퐁 규칙
-│  └─ adr/                        설계 결정 기록 (예정)
+│  └─ adr/                        설계 결정 기록 (ADR)
 ├─ specs/
 │  ├─ 00-product/spec.md          제품 레벨 스펙
 │  └─ <번호>-<기능>/              기능별 spec.md, design.md, tasks.md (예정)

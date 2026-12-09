@@ -816,7 +816,7 @@ Toy_ERP/
 │  └─ pull_request_template.md    PR template
 ├─ docs/
 │  ├─ workflow.md                 Workflow and ping-pong rules
-│  └─ adr/                        Architecture decision records (planned)
+│  └─ adr/                        Architecture decision records (ADR)
 ├─ specs/
 │  ├─ 00-product/spec.md          Product-level spec
 │  └─ <number>-<feature>/         Per-feature spec.md, design.md, tasks.md (planned)
