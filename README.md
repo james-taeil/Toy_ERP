@@ -462,6 +462,190 @@ ERD를 읽을 때 알아둘 점은 다음과 같습니다.
 - 급여·계좌 등 민감 필드는 `PRIN-008`에 따라 보호하며 대상 필드는 `SYS-11`과 `SYS-30` 스펙에서 정합니다. 고유식별정보(주민등록번호 등)는 저장하지 않는 것이 기본입니다 (`Q-11`).
 - 급여가 확정되면(`SYS-33`) `PAYSLIP`은 수정하지 않고 별도 정정 이력으로만 바꿉니다.
 
+### 한글 ERD
+
+위 ERD와 같은 모델을 한글 이름으로 다시 그린 것입니다. 개체, 속성, 관계는 위와 같으며, 한쪽을 바꾸면 다른 쪽도 같이 바꿉니다. 속성 이름은 영문 속성을 그대로 옮겼습니다. (예: `tenant_id`는 `회사ID`, `hired_on`은 `입사일`)
+
+```mermaid
+erDiagram
+    회사 ||--o{ 계정 : "보유"
+    회사 ||--o{ 조직 : "보유"
+    회사 ||--o{ 직원 : "보유"
+    회사 ||--o{ 감사로그 : "기록"
+    조직 ||--o{ 조직 : "하위 조직"
+    직원 ||--o| 계정 : "로그인 계정"
+    직원 ||--o{ 인사이력 : "이력"
+    조직 ||--o{ 인사이력 : "소속 이력"
+    직원 ||--o{ 인사발령 : "발령 대상"
+    직원 ||--o{ 결재요청 : "기안"
+    결재요청 ||--o{ 결재단계 : "단계"
+    직원 ||--o{ 결재단계 : "결재"
+    직원 ||--o{ 업무 : "담당"
+    직원 ||--o{ 출퇴근기록 : "출퇴근"
+    직원 ||--o{ 연차잔액 : "연차 보유"
+    직원 ||--o{ 휴가신청 : "신청"
+    급여회차 ||--o{ 급여명세서 : "산출"
+    직원 ||--o{ 급여명세서 : "수령"
+    급여명세서 ||--o{ 급여명세서항목 : "항목"
+    급여항목 ||--o{ 급여명세서항목 : "정의"
+
+    회사 {
+        bigint 회사ID PK
+        string 회사명
+        string 시간대
+    }
+    계정 {
+        bigint 계정ID PK
+        bigint 회사ID FK
+        bigint 직원ID FK
+        string 로그인ID
+        string 비밀번호해시
+    }
+    조직 {
+        bigint 조직ID PK
+        bigint 회사ID FK
+        bigint 상위조직ID FK
+        string 조직명
+    }
+    직원 {
+        bigint 직원ID PK
+        bigint 회사ID FK
+        string 사번
+        string 이름
+        date 입사일
+        date 퇴사일
+        string 상태
+    }
+    인사이력 {
+        bigint 인사이력ID PK
+        bigint 직원ID FK
+        bigint 조직ID FK
+        string 직위
+        date 시작일
+        date 종료일
+    }
+    인사발령 {
+        bigint 발령ID PK
+        bigint 직원ID FK
+        bigint 결재요청ID FK
+        string 발령유형
+        date 발효일
+        string 상태
+    }
+    결재요청 {
+        bigint 결재요청ID PK
+        bigint 회사ID FK
+        bigint 기안자ID FK
+        string 요청유형
+        string 상태
+        timestamp 상신시각
+    }
+    결재단계 {
+        bigint 결재단계ID PK
+        bigint 결재요청ID FK
+        bigint 결재자ID FK
+        int 단계번호
+        string 상태
+        timestamp 결정시각
+    }
+    업무 {
+        bigint 업무ID PK
+        bigint 회사ID FK
+        bigint 담당자ID FK
+        string 업무유형
+        string 제목
+        timestamp 기한
+        string 상태
+        string 원본유형
+        string 원본ID
+    }
+    출퇴근기록 {
+        bigint 출퇴근기록ID PK
+        bigint 회사ID FK
+        bigint 직원ID FK
+        date 근무일
+        timestamp 출근시각
+        timestamp 퇴근시각
+        string 상태
+    }
+    연차잔액 {
+        bigint 연차잔액ID PK
+        bigint 직원ID FK
+        string 휴가유형
+        int 연도
+        decimal 발생일수
+        decimal 사용일수
+    }
+    휴가신청 {
+        bigint 휴가신청ID PK
+        bigint 직원ID FK
+        bigint 결재요청ID FK
+        string 휴가유형
+        date 시작일
+        date 종료일
+        string 상태
+    }
+    급여항목 {
+        bigint 급여항목ID PK
+        bigint 회사ID FK
+        string 항목명
+        string 구분
+    }
+    급여회차 {
+        bigint 급여회차ID PK
+        bigint 회사ID FK
+        date 급여월
+        string 상태
+        timestamp 확정시각
+    }
+    급여명세서 {
+        bigint 명세서ID PK
+        bigint 급여회차ID FK
+        bigint 직원ID FK
+        decimal 총지급액
+        decimal 실수령액
+    }
+    급여명세서항목 {
+        bigint 명세서항목ID PK
+        bigint 명세서ID FK
+        bigint 급여항목ID FK
+        decimal 금액
+    }
+    감사로그 {
+        bigint 감사로그ID PK
+        bigint 회사ID FK
+        bigint 수행자ID
+        string 행위
+        string 대상유형
+        string 대상ID
+        timestamp 발생시각
+    }
+```
+
+영문 이름과 한글 이름의 대응은 다음과 같습니다.
+
+| 영문 | 한글 | 설명 |
+|---|---|---|
+| `TENANT` | 회사 | 데이터를 구분하는 회사(테넌트) |
+| `ACCOUNT` | 계정 | 직원과 연결된 로그인 계정 |
+| `ORGANIZATION` | 조직 | 부서·팀. 상위 조직을 가질 수 있음 |
+| `EMPLOYEE` | 직원 | 인적사항과 입사·퇴사 정보 |
+| `EMPLOYMENT_HISTORY` | 인사이력 | 소속·직위가 바뀐 시점별 이력 |
+| `PERSONNEL_ORDER` | 인사발령 | 직원에게 내리는 발령과 발효일 |
+| `APPROVAL_REQUEST` | 결재요청 | 휴가·발령 등의 결재 요청 |
+| `APPROVAL_STEP` | 결재단계 | 결재 요청의 단계별 결재자와 결정 |
+| `WORK_ITEM` | 업무 | 모든 시스템의 할 일을 모은 항목(Work Item) |
+| `ATTENDANCE_RECORD` | 출퇴근기록 | 근무일별 출근·퇴근 시각 |
+| `LEAVE_BALANCE` | 연차잔액 | 연도별 발생일수와 사용일수 |
+| `LEAVE_REQUEST` | 휴가신청 | 휴가 기간과 승인 상태 |
+| `PAY_ITEM` | 급여항목 | 지급·공제 항목의 정의 |
+| `PAYROLL_RUN` | 급여회차 | 월 급여 계산 한 번(확정 시각 포함) |
+| `PAYSLIP` | 급여명세서 | 직원별 급여 계산 결과 |
+| `PAYSLIP_ITEM` | 급여명세서항목 | 명세서의 항목별 금액 |
+| `AUDIT_LOG` | 감사로그 | 중요한 변경, 민감정보 조회, AI 도구 호출 기록 |
+
+`인사발령`과 `휴가신청`이 가진 `결재요청ID`는 `결재요청`을 가리키는 외래 키지만, 두 ERD 모두 이 관계선은 아직 그리지 않았습니다. 관계의 수(1:1 또는 1:N)는 `SYS-12`, `SYS-24` 설계에서 정합니다.
+
 ## 기술 스택
 
 | 영역 | 기술 | 상태 |
