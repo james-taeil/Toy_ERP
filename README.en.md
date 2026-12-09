@@ -765,6 +765,11 @@ Labels
 - When the PR is merged into `main`, the PR closes, and the issues named by `Closes #issue-number` in the body close with it. (Automatic issue closing works when the PR targets the default branch.)
 - The working branch is deleted automatically after the merge if you turn on the [repository admin settings](#repository-admin-settings).
 
+**Merge method**
+
+- Following the `main` ruleset, **only squash merges** are allowed. One PR becomes one commit on `main`, and that commit's title is the PR title. That is why keeping to the PR title format matters.
+- Merge commits cannot be used because of the linear history rule. Commits inside the PR branch can be split by purpose, but they are combined into one on `main`.
+
 ## Code style
 
 | Target | Rule | Example |
@@ -774,13 +779,27 @@ Labels
 
 ## Repository admin settings
 
-These are one-time settings a repository admin makes on GitHub. They cannot be done from code, so they are kept as a checklist.
+These are one-time settings a repository admin makes on GitHub. They cannot be done from code, so they are kept as a checklist. The `[x]` items are applied to this repository.
 
-- [ ] **Settings → General → Pull Requests → "Automatically delete head branches"**: turn on to delete working branches after merge
-- [ ] **Settings → Branches**: add a protection rule for `main` (require PRs, no direct pushes)
-- [ ] **Settings → Code security**: turn on private vulnerability reporting (see [SECURITY.md](SECURITY.md))
-- [ ] Create the issue labels: `E: 0.5h` to `E: 3h`, `server`, `client`, `docs`, `Sprint1` and so on, `High`, `Middle`, `Low`
+- [x] **Settings → General → Pull Requests → "Automatically delete head branches"**: turn on to delete working branches after merge
+- [x] **Settings → Rules → Rulesets**: create the protection ruleset for `main` (see "The `main` ruleset" below)
+- [x] **Settings → in the left sidebar "Security" section, Advanced Security → Private vulnerability reporting → Enable**: turn on private vulnerability reporting (see [SECURITY.md](SECURITY.md)). Depending on the GitHub UI version, this menu may sit under a "Security and quality" section.
+- [ ] Create the issue and PR labels: `E: 0.5h` to `E: 3h`, `server`, `client`, `docs`, `Sprint1` and so on, `High`, `Middle`, `Low`, and the ping-pong turn labels `turn:claude`, `turn:codex`, `turn:cursor`, `turn:owner` (see the [workflow](docs/workflow.md))
 - [ ] Choose a license and add a `LICENSE` file (see [License](#license))
+
+**The `main` ruleset**
+
+| Setting | Value | Why |
+|---|---|---|
+| Enforcement status | Active | Actually applied |
+| Target branches | Include default branch | If left empty, it shows "Applies to 0 targets" and applies to no branch |
+| Restrict deletions | On | Prevent deleting `main` |
+| Block force pushes | On | Prevent rewriting history |
+| Require linear history | On | Block merge commits and keep history on one line |
+| Require signed commits | On | Only signed (Verified) commits enter `main`. If an unsigned commit blocks a merge, you can turn off just this rule |
+| Require a pull request before merging | On. Required approvals 0, merge method squash only, conversation resolution required | No direct pushes. The Owner is the only human user and a PR author cannot approve their own PR, so approvals are 0 |
+
+Rules not used: requiring Code Quality results is meant for organization-owned repositories (in preview), so it is not used here. Automatic Copilot review is a reviewer that is not among the [roles](AGENTS.md), so it is not used. Once the build and tests are decided, add "Require status checks to pass".
 
 ## Folder structure
 
@@ -797,7 +816,7 @@ Toy_ERP/
 │  └─ pull_request_template.md    PR template
 ├─ docs/
 │  ├─ workflow.md                 Workflow and ping-pong rules
-│  └─ adr/                        Architecture decision records (planned)
+│  └─ adr/                        Architecture decision records (ADR)
 ├─ specs/
 │  ├─ 00-product/spec.md          Product-level spec
 │  └─ <number>-<feature>/         Per-feature spec.md, design.md, tasks.md (planned)

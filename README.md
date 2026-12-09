@@ -764,6 +764,11 @@ Labels
 - PR이 `main`에 머지되면 PR이 닫히고, 본문의 `Closes #이슈번호`에 해당하는 이슈도 함께 닫힙니다. (이슈 자동 닫기는 PR의 대상이 기본 브랜치일 때 동작합니다)
 - 작업 브랜치는 [저장소 관리자 설정](#저장소-관리자-설정)을 켜 두면 머지 후 자동으로 삭제됩니다.
 
+**머지 방식**
+
+- `main`의 룰셋에 따라 **squash 머지만** 허용합니다. PR 하나가 `main`에 커밋 하나로 남고, 그 커밋의 제목은 PR 제목입니다. 그래서 PR 제목 형식을 지키는 것이 중요합니다.
+- 머지 커밋은 선형 이력 규칙 때문에 쓸 수 없습니다. PR 브랜치 안의 커밋들은 한 목적씩 나누어 두어도 `main`에서는 하나로 합쳐집니다.
+
 ## 코드 스타일
 
 | 대상 | 규칙 | 예 |
@@ -773,13 +778,27 @@ Labels
 
 ## 저장소 관리자 설정
 
-저장소 관리자가 GitHub에서 한 번 설정해야 하는 항목입니다. 코드로 대신할 수 없어서 체크리스트로 남깁니다.
+저장소 관리자가 GitHub에서 한 번 설정해야 하는 항목입니다. 코드로 대신할 수 없어서 체크리스트로 남깁니다. 이 저장소에는 `[x]` 항목이 적용되어 있습니다.
 
-- [ ] **Settings → General → Pull Requests → "Automatically delete head branches"** 켜기: 머지 후 작업 브랜치를 자동 삭제
-- [ ] **Settings → Branches**에서 `main` 보호 규칙 추가: PR 필수, 직접 push 금지
-- [ ] **Settings → Code security**에서 비공개 취약점 신고(Private vulnerability reporting) 켜기 ([SECURITY.md](SECURITY.md) 참고)
-- [ ] 이슈 라벨 만들기: `E: 0.5h`~`E: 3h`, `server`, `client`, `docs`, `Sprint1`~, `High`, `Middle`, `Low`
+- [x] **Settings → General → Pull Requests → "Automatically delete head branches"** 켜기: 머지 후 작업 브랜치를 자동 삭제
+- [x] **Settings → Rules → Rulesets**에서 `main` 보호 룰셋 만들기 (아래 "`main` 룰셋" 참고)
+- [x] **Settings → 왼쪽 사이드바 "Security" 영역의 Advanced Security → Private vulnerability reporting → Enable**: 비공개 취약점 신고 켜기 ([SECURITY.md](SECURITY.md) 참고). GitHub 화면 버전에 따라 이 메뉴가 "Security and quality" 영역 아래에 있을 수 있습니다.
+- [ ] 이슈·PR 라벨 만들기: `E: 0.5h`~`E: 3h`, `server`, `client`, `docs`, `Sprint1`~, `High`, `Middle`, `Low`, 핑퐁 차례용 `turn:claude`, `turn:codex`, `turn:cursor`, `turn:owner` ([워크플로우](docs/workflow.md) 참고)
 - [ ] 라이선스 정하고 `LICENSE` 파일 추가 ([라이선스](#라이선스) 참고)
+
+**`main` 룰셋**
+
+| 설정 | 값 | 이유 |
+|---|---|---|
+| Enforcement status | Active | 실제로 적용 |
+| Target branches | Include default branch | 비워 두면 "Applies to 0 targets"로 어떤 브랜치에도 적용되지 않습니다 |
+| Restrict deletions | 켜기 | `main` 삭제 방지 |
+| Block force pushes | 켜기 | 이력 덮어쓰기 방지 |
+| Require linear history | 켜기 | 머지 커밋을 막고 이력을 한 줄로 유지 |
+| Require signed commits | 켜기 | 서명된(Verified) 커밋만 `main`에 들어감. 서명되지 않은 커밋 때문에 머지가 막히면 이 규칙만 해제할 수 있습니다 |
+| Require a pull request before merging | 켜기. 필수 승인 0, 머지 방식은 squash만, 대화 해결 필수 | 직접 push 금지. 사람 사용자가 Owner 한 명이고 PR 작성자는 자기 PR을 승인할 수 없어서 승인 수는 0입니다 |
+
+쓰지 않는 규칙: Code Quality 결과 요구는 조직 소유 저장소용(미리보기)이라 이 저장소에서는 쓰지 않습니다. Copilot 자동 리뷰는 [역할](AGENTS.md)에 없는 검토자라 쓰지 않습니다. 빌드·테스트가 정해지면 "Require status checks to pass"를 추가합니다.
 
 ## 폴더 구조
 
@@ -796,7 +815,7 @@ Toy_ERP/
 │  └─ pull_request_template.md    PR 템플릿
 ├─ docs/
 │  ├─ workflow.md                 진행 방식과 핑퐁 규칙
-│  └─ adr/                        설계 결정 기록 (예정)
+│  └─ adr/                        설계 결정 기록 (ADR)
 ├─ specs/
 │  ├─ 00-product/spec.md          제품 레벨 스펙
 │  └─ <번호>-<기능>/              기능별 spec.md, design.md, tasks.md (예정)
