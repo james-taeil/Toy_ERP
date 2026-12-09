@@ -953,7 +953,8 @@ Labels
 | 대상 | 규칙 | 예 |
 |---|---|---|
 | 변수 이름 | Camel-Case | `userName`, `payrollRun` |
-| 파일 이름, 생성자(클래스) 이름 | Pascal-Case | `LoginService.java`, `PayrollRun` |
+| 파일 이름(React 훅 파일 제외), 생성자(클래스) 이름 | Pascal-Case | `LoginService.java`, `PayrollRun` |
+| React 훅 파일 | 함수 이름과 같은 Camel-Case. `use`로 시작 | `useAuth.ts` |
 
 ## 저장소 관리자 설정
 
