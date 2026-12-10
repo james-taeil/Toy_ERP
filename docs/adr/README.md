@@ -54,3 +54,4 @@ ADR(Architecture Decision Record)은 설계 결정을 **대안과 선택 이유*
 | 번호 | 제목 | 상태 |
 |---|---|---|
 | [0001](0001-architecture-style.md) | 아키텍처 방식 | 채택됨 |
+| [0002](0002-frontend-stack.md) | 프론트엔드 기술 스택 | 제안됨 (3.1만 Owner 결정) |
