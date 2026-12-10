@@ -775,7 +775,8 @@ Labels
 | Target | Rule | Example |
 |---|---|---|
 | Variable names | Camel-Case | `userName`, `payrollRun` |
-| File names and constructor (class) names | Pascal-Case | `LoginService.java`, `PayrollRun` |
+| File names (except React hook files) and constructor (class) names | Pascal-Case | `LoginService.java`, `PayrollRun` |
+| React hook files | Camel-Case, same as the function name, starting with `use` | `useAuth.ts` |
 
 ## Repository admin settings
 
