@@ -173,7 +173,7 @@ Detailed specs per feature are written in `specs/<number>-<feature>/spec.md`, nu
 | AIA-FR-009 | Record every AI tool call in the audit log |
 | AIA-FR-010 | Show the work list even when the AI is unavailable |
 
-The acceptance criteria (`AIA-AC-001`~`014`), edge cases (`AIA-EC-001`~`009`), common principles (`PRIN-001`~`016`), and open questions (`Q-01`~`21`) are in the [product spec](specs/00-product/spec.md).
+The acceptance criteria (`AIA-AC-001`~`014`), edge cases (`AIA-EC-001`~`009`), common principles (`PRIN-001`~`016`), and open questions (`Q-01`~`22`) are in the [product spec](specs/00-product/spec.md).
 
 ## System architecture
 
