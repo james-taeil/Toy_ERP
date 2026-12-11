@@ -12,7 +12,7 @@ HR Management · Attendance · Payroll · HR AI Analytics Reports
 
 </div>
 
-> **Current stage: Specify (writing specs).** Product spec v0.2 is written; there is no runnable code yet.
+> **Current stage: Specify (writing specs).** Product spec v0.5 and the draft specs for stage 1 (foundation) and stage 2 (approvals) are written; there is no runnable code yet.
 > The architecture, ERD, tech stack, and run instructions in this document are **drafts or plans**, and will be finalized and updated as each stage progresses.
 > Each item is marked `decided`, `candidate`, or `planned`.
 > The spec documents themselves (`specs/`, `docs/`, `AGENTS.md`) are written in Korean.
@@ -100,6 +100,8 @@ Out-of-scope items (non-goals, `NG-n`) are in chapter 3 of the [product spec](sp
 | `SYS-nn` | System (feature unit) | `SYS-22` leave management |
 | `PRIN-nnn` | Common principle every feature must follow | `PRIN-001` |
 | `AIA-FR/AC/EC-nnn` | AI assistant functional requirement / acceptance criterion / edge case | `AIA-FR-005` |
+| `FND-FR/AC/EC-nnn` | Foundation (stage 1) functional requirement / acceptance criterion / edge case | `FND-FR-001` |
+| `APR-FR/AC/EC-nnn` | Approvals (stage 2) functional requirement / acceptance criterion / edge case | `APR-FR-001` |
 | `Q-nn` | Open question (a decision not yet made) | `Q-05` |
 | `T-nnn` | Implementation task (`tasks.md`) | `T-003` |
 
@@ -113,19 +115,19 @@ Detailed specs per feature are written in `specs/<number>-<feature>/spec.md`, nu
 
 | Spec ID | Feature | Stage | Detailed spec |
 |---|---|---|---|
-| SYS-01 | Tenant and company: per-company data isolation, company settings (time zone, payroll cutoff, etc.) | 1 | Planned |
-| SYS-02 | Account and authentication: sign-in, linking accounts to employees | 1 | Planned |
-| SYS-03 | Roles and permissions: permissions by role, organization, and data scope; sensitive areas such as payroll are separated | 1 | Planned |
-| SYS-04 | Audit log: records important changes, sensitive data access, and AI tool calls | 1 | Planned |
-| SYS-05 | Work Item: gathers every system's per-user to-dos into one model | 1 | Planned |
-| SYS-06 | Approvals (approval workflow): leave and attendance requests, personnel orders (inclusion is `Q-13`) | 2 | Planned |
+| SYS-01 | Tenant and company: per-company data isolation, company settings (time zone, payroll cutoff, etc.) | 1 | [Draft](specs/01-foundation/spec.md) |
+| SYS-02 | Account and authentication: sign-in, linking accounts to employees | 1 | [Draft](specs/01-foundation/spec.md) |
+| SYS-03 | Roles and permissions: permissions by role, organization, and data scope; sensitive areas such as payroll are separated | 1 | [Draft](specs/01-foundation/spec.md) |
+| SYS-04 | Audit log: records important changes, sensitive data access, and AI tool calls | 1 | [Draft](specs/01-foundation/spec.md) |
+| SYS-05 | Work Item: gathers every system's per-user to-dos into one model | 1 | [Draft](specs/01-foundation/spec.md) |
+| SYS-06 | Approvals (approval workflow): leave and attendance requests, personnel orders | 2 | [Draft](specs/02-hr-approval/spec.md) |
 
 **HR management**
 
 | Spec ID | Feature | Stage | Detailed spec |
 |---|---|---|---|
-| SYS-10 | Organization and positions: org chart, grade and title structure | 2 | Planned |
-| SYS-11 | Employee records: personal details, history of department and grade changes, hiring and leaving, contracts | 2 | Planned |
+| SYS-10 | Organization and positions: org chart, position (직책) structure: team member, team lead, part lead, division head, CEO. No grade ranks | 2 | Approval-line rules only: [Draft](specs/02-hr-approval/spec.md) |
+| SYS-11 | Employee records: personal details, history of department and position changes, hiring and leaving, contracts | 2 | Planned |
 | SYS-12 | Personnel orders: draft → approve → reflect in employee records, with history | 2 | Planned |
 | SYS-13 | Certificates and HR documents: employment certificates, etc. | Later | Catalog only |
 
@@ -172,7 +174,7 @@ Detailed specs per feature are written in `specs/<number>-<feature>/spec.md`, nu
 | AIA-FR-009 | Record every AI tool call in the audit log |
 | AIA-FR-010 | Show the work list even when the AI is unavailable |
 
-The acceptance criteria (`AIA-AC-001`~`014`), edge cases (`AIA-EC-001`~`009`), common principles (`PRIN-001`~`009`), and open questions (`Q-01`~`15`) are in the [product spec](specs/00-product/spec.md).
+The acceptance criteria (`AIA-AC-001`~`014`), edge cases (`AIA-EC-001`~`009`), common principles (`PRIN-001`~`016`), and open questions (`Q-01`~`28`) are in the [product spec](specs/00-product/spec.md).
 
 ## System architecture
 
