@@ -12,7 +12,7 @@ HR Management · Attendance · Payroll · HR AI Analytics Reports
 
 </div>
 
-> **Current stage: Specify (writing specs).** Product spec v0.5 and the draft specs for stage 1 (foundation) and stage 2 (approvals) are written; there is no runnable code yet.
+> **Current stage: Specify (writing specs).** Product spec v0.6 and the draft specs for stage 1 (foundation) and stage 2 (approvals) are written; there is no runnable code yet.
 > The architecture, ERD, tech stack, and run instructions in this document are **drafts or plans**, and will be finalized and updated as each stage progresses.
 > Each item is marked `decided`, `candidate`, or `planned`.
 > The spec documents themselves (`specs/`, `docs/`, `AGENTS.md`) are written in Korean.
@@ -118,7 +118,7 @@ Detailed specs per feature are written in `specs/<number>-<feature>/spec.md`, nu
 | SYS-01 | Tenant and company: per-company data isolation, company settings (time zone, payroll cutoff, etc.) | 1 | [Draft](specs/01-foundation/spec.md) |
 | SYS-02 | Account and authentication: sign-in, linking accounts to employees | 1 | [Draft](specs/01-foundation/spec.md) |
 | SYS-03 | Roles and permissions: permissions by role, organization, and data scope; sensitive areas such as payroll are separated | 1 | [Draft](specs/01-foundation/spec.md) |
-| SYS-04 | Audit log: records important changes, sensitive data access, and AI tool calls | 1 | [Draft](specs/01-foundation/spec.md) |
+| SYS-04 | Audit log: records important changes, sensitive data access, AI tool calls, and audit log views; kept at least 3 years | 1 | [Draft](specs/01-foundation/spec.md) |
 | SYS-05 | Work Item: gathers every system's per-user to-dos into one model | 1 | [Draft](specs/01-foundation/spec.md) |
 | SYS-06 | Approvals (approval workflow): leave and attendance requests, personnel orders | 2 | [Draft](specs/02-hr-approval/spec.md) |
 
