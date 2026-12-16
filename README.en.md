@@ -12,7 +12,7 @@ HR Management · Attendance · Payroll · HR AI Analytics Reports
 
 </div>
 
-> **Current stage: Specify (writing specs).** Product spec v0.6 and the draft specs for stage 1 (foundation) and stage 2 (approvals) are written; there is no runnable code yet.
+> **Current stage: Specify (writing specs).** Product spec v0.7 and the draft specs for stage 1 (foundation) and stage 2 (approvals) are written; there is no runnable code yet.
 > The architecture, ERD, tech stack, and run instructions in this document are **drafts or plans**, and will be finalized and updated as each stage progresses.
 > Each item is marked `decided`, `candidate`, or `planned`.
 > The spec documents themselves (`specs/`, `docs/`, `AGENTS.md`) are written in Korean.
