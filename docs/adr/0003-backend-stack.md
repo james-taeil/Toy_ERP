@@ -1,6 +1,6 @@
 # ADR-0003: 서버 언어, 프레임워크, 빌드 도구
 
-- 상태: 제안됨 (Owner의 결정을 기다리는 중)
+- 상태: 제안됨 (Spring Boot 4.1.x와 Gradle은 Owner가 2026-12-16에 결정했고, 나머지는 제안)
 - 날짜: 2026-12-16
 - 관련: G-4, PRIN-001, PRIN-002, PRIN-007, PRIN-008, FND-FR-036, AIA-AC-006, Q-01, Q-02, Q-08
 - 이슈: #16
@@ -26,8 +26,8 @@
 
 | 대안 | 판단 | 이유 |
 |---|---|---|
-| Java + Spring Boot | **채택 (제안)** | `AGENTS.md`가 정한 후보다. 인증·인가(Spring Security), 트랜잭션, 정기 작업, 테스트 지원이 프레임워크 안에 있어 1단계의 로그인·권한·감사 로그를 직접 만들 부분이 적다. 십진 계산은 `BigDecimal`로 한다. 설명할 자료가 많다. |
-| Kotlin + Spring Boot | 비채택 (이번에는) | 같은 프레임워크라 기술적으로 가능하다. 그러나 언어를 하나 더 익히고 설명해야 해서 G-4의 비용이 늘어난다. |
+| Java + Spring Boot | **채택 (제안)** | `AGENTS.md`가 정한 후보다. Owner는 커뮤니티가 크고 안정적인 백엔드 지원이 가능하다는 점을 장점으로 꼽았다. 인증·인가(Spring Security), 트랜잭션, 정기 작업, 테스트 지원이 프레임워크 안에 있어 1단계의 로그인·권한·감사 로그를 직접 만들 부분이 적다. 십진 계산은 `BigDecimal`로 한다. 설명할 자료가 많다. |
+| Kotlin + Spring Boot | 비채택 (이번에는) | 같은 프레임워크라 기술적으로 가능하고 null 안전성과 짧은 코드가 장점이다. 그러나 Owner가 아직 Kotlin을 모르고, 언어를 하나 더 익히고 설명해야 해서 G-4의 비용이 늘어난다. 같은 JVM이라 나중에 일부 모듈만 Kotlin으로 쓸 수도 있어 되돌릴 수 없는 결정은 아니다. |
 | TypeScript (Node.js) + NestJS 등 | 비채택 | 화면과 언어를 통일할 수 있다. 그러나 십진 계산, 트랜잭션, 모듈 경계 검사를 라이브러리로 골라 맞춰야 해서 설명할 것이 늘어난다. |
 | Python (FastAPI, Django 등) | 비채택 | AI 연동에 유리하다. 그러나 AI는 5단계에서 LLM 호출 부분만 분리하면 되고(ADR-0001 3.6) 인사·급여 본체를 옮길 이유가 되지 않는다. |
 | Go, C# 등 | 비채택 | 후보를 `AGENTS.md`가 Java + Spring Boot로 정했고, 다른 언어로 가야 할 요구사항이 스펙에 없다. |
@@ -36,9 +36,12 @@
 
 | 대안 | 판단 | 이유 |
 |---|---|---|
-| 3.5 | 비채택 | 오픈소스 지원이 2026-06-30에 끝났다. 새로 시작하는 프로젝트가 고를 수 없다. |
-| 4.1 | 비채택 | 4.2가 2026-11-19에 나와 한 단계 뒤처진 버전이다. 공식 정책상 마이너 버전은 최소 12개월 지원되므로 당장 지원이 끝나지는 않는다. 그러나 새로 시작하면서 한 단계 뒤처진 버전을 고를 이유가 없고, 지원이 먼저 끝난다. |
-| 4.2 | **채택 (제안)** | 2026-12-16 현재 최신 안정 버전이다. Java 17 이상을 요구하고 Java 26까지 호환된다. |
+| 3.5 | 비채택 | 3.x의 마지막이자 가장 오래 다듬어진 버전이다. 그러나 오픈소스 지원이 2026-06-30에 끝나 버그 수정과 보안 패치를 받지 못한다. 이 프로젝트는 급여 같은 민감정보와 3년 보관 감사 로그를 다루고 서비스화를 목표로 하므로 보안 패치가 없는 것이 가장 큰 위험이다. 나중에 4.x로 옮기는 이관 비용도 남는다. |
+| 4.0 | 비채택 | 오픈소스 지원이 2026-12-31에 끝난다. |
+| 4.1 | **채택 (Owner 결정)** | 2026-06-10에 나온 이후 패치가 이어지고 있어(문서 기준 4.1.3까지 확인) 새 마이너로서는 어느 정도 숙성되었다. 무료 지원은 2차 자료 기준 2027년 6~7월경까지다. Java 17 이상을 요구하고 Java 27까지 호환된다. |
+| 4.2 | 비채택 (이번에는) | 2026-11-19에 나와 아직 한 달이 안 된 버전이다. 지원은 가장 길지만 초기 버그 위험을 피한다. |
+
+Owner의 결정 이유는 두 가지다. 첫째, 보안 이슈가 갈수록 중요해지고 있어 보안 패치를 받는 버전이어야 한다. 둘째, 3.x가 버그가 적더라도 4.x도 계속 갱신되면서 좋아지고 있다. 새 기능(API 버전 관리, JSpecify 기반 null 안전성, HTTP 클라이언트 SSRF 완화 등)은 현재 스펙이 직접 요구하지 않아 결정 이유가 아니다.
 
 ### 2.3 Java 버전
 
@@ -46,16 +49,27 @@
 |---|---|---|
 | 17 | 비채택 | Spring Boot 4의 최소 요구 버전이라 가능하지만, 공식 이관 안내가 최신 LTS 사용을 권장한다. |
 | 21 | 비채택 (이번에는) | LTS이고 가능하다. 새로 시작하면서 더 새로운 LTS를 두고 고를 이유가 없다. |
-| 25 | **채택 (제안)** | 2025-09에 나온 LTS다. Spring Boot 4가 Java 25까지 호환하고, 공식 이관 안내가 최신 LTS 사용을 권장한다. |
+| 25 | **채택 (제안)** | 2025-09에 나온 LTS다. Spring Boot 4.1이 Java 27까지 호환하고, 공식 이관 안내가 최신 LTS 사용을 권장한다. |
 
 ### 2.4 빌드 도구
 
 | 대안 | 판단 | 이유 |
 |---|---|---|
-| Gradle | **채택 (제안)** | Spring Boot 4가 Gradle 9와 8.14 이상을 지원한다. 모듈 경계 검사, 포맷, 정적 분석처럼 빌드에 단계를 더할 일이 늘 때 작업(task) 단위로 확장하기 쉽다. |
-| Maven | 비채택 (이번에는) | 설정이 선언형이라 읽기 쉽고 Spring Boot도 지원한다. 기술적으로는 둘 다 된다. 차이가 크지 않으므로 Owner의 선호가 우선한다. |
+| Gradle | **채택 (Owner 결정)** | Spring Boot 4.1이 Gradle 8.14 이상과 9.x를 지원한다. 빌드 설정을 XML이 아니라 프로그래밍 언어로 쓰므로 확장과 유지보수가 쉽다는 것이 Owner의 이유다. 모듈이 늘어나는 모듈형 모놀리스에서는 바뀐 모듈만 다시 빌드하고 테스트하는 증분 빌드와 캐시의 효과가 커지고, 모듈 경계 검사 같은 단계를 빌드에 더하기도 쉽다. |
+| Maven | 비채택 (이번에는) | 설정이 XML로 선언적이고 빌드 단계가 고정되어 읽기 쉽고 예측하기 쉽다. Spring Boot도 지원한다. 이 프로젝트 규모에서 기술적 차이는 크지 않고, 선택의 이유는 확장성과 유지보수성에 대한 Owner의 판단이다. |
 
-Gradle의 스크립트 언어(Groovy DSL, Kotlin DSL)도 둘 다 지원된다. 제안은 Kotlin DSL이다. 오타를 컴파일 때 잡고 IDE 자동완성이 되기 때문이다. 다만 빌드 스크립트에서 Kotlin 문법을 읽어야 한다. 이것도 Owner가 정한다.
+Gradle의 단점은 빌드 스크립트가 코드라서 스크립트 자체에 버그가 생길 수 있고 읽는 데 학습이 필요하다는 것이다. 이는 스크립트를 작게 유지하고 복잡한 로직을 넣지 않는 규칙으로 줄인다.
+
+### 2.5 Gradle 스크립트 언어
+
+빌드 스크립트의 언어는 애플리케이션의 언어와 별개다. 애플리케이션 코드는 어느 쪽을 골라도 Java다.
+
+| 대안 | 판단 | 이유 |
+|---|---|---|
+| Groovy DSL (`build.gradle`) | **채택 (제안, Owner 확인 대기)** | Java 문법과 비슷해서 읽기 쉽고, Kotlin을 모르는 Owner에게 학습 부담이 작다. Spring Boot 프로젝트의 빌드 파일은 대부분 의존성 목록이라 두 방식의 문법 차이가 거의 없다. |
+| Kotlin DSL (`build.gradle.kts`) | 비채택 (이번에는) | 현재 Gradle의 새 빌드 기본값이고 오타를 컴파일 때 잡고 IDE 자동완성이 잘 된다. 그러나 스크립트가 Kotlin 문법이어야 해서 Java 문법을 쓰면 컴파일 오류가 난다. Kotlin을 모르는 Owner에게는 학습 비용이 든다. |
+
+한 프로젝트 안에서 두 방식을 섞어 모듈 단위로 옮길 수 있어서 나중에 바꾸기 어렵지 않다.
 
 ## 3. 결정 (제안)
 
@@ -63,15 +77,16 @@ Gradle의 스크립트 언어(Groovy DSL, Kotlin DSL)도 둘 다 지원된다. �
 
 서버는 REST/JSON API만 제공하고 화면을 렌더링하지 않는다. (ADR-0001 API-First, ADR-0002)
 
-### 3.2 버전은 "구현 시작 시점의 최신 안정 버전"을 쓰고 고정해서 기록한다
+### 3.2 Spring Boot는 4.1.x, Java는 25 LTS이고 패치 버전은 구현 시작 때 고정한다
 
-- Spring Boot 4.x의 최신 안정 마이너(2026-12-16 기준 4.2)와 Java 25 LTS를 쓴다.
-- 정확한 버전은 첫 구현 작업(T-xxx)에서 빌드 파일에 고정한다. 이 ADR에 패치 번호까지 쓰지 않는다.
+- Spring Boot 4.1.x와 Java 25 LTS를 쓴다. (Spring Boot 버전은 Owner 결정)
+- 정확한 패치 버전은 첫 구현 작업(T-xxx)에서 그 시점의 최신 4.1.x 패치로 빌드 파일에 고정한다. 이 ADR에 패치 번호까지 쓰지 않는다.
+- 4.1의 무료 지원은 2027년 중반에 끝나는 것으로 알려져 있다(공식 정책은 마이너 최소 12개월). 그 전에 다음 마이너(4.2 이상)로 올리는 작업을 로드맵에 둔다.
 - Spring Boot는 5월과 11월에 6개월마다 새 마이너 버전을 내고, 마이너 버전은 최소 12개월 지원된다(공식 정책). 그래서 마이너 버전을 정기적으로 올리는 일을 로드맵에 둔다. 올리는 주기는 `design.md`에서 정한다.
 
 ### 3.3 빌드 도구는 Gradle이다
 
-스크립트 언어는 Owner가 정한다. 제안은 Kotlin DSL이다.
+Owner가 결정했다. 스크립트 언어는 Groovy DSL을 제안하며 Owner의 확인을 기다린다. (2.5)
 
 ### 3.4 채택되면 따라오는 문서 변경
 
@@ -88,7 +103,8 @@ Gradle의 스크립트 언어(Groovy DSL, Kotlin DSL)도 둘 다 지원된다. �
 **비용과 위험**
 
 - Spring Boot 4는 새 메이저 버전이다. 4.0은 Jackson 3으로 옮겼고 자동 설정 모듈을 나눴다. 3.x를 기준으로 쓰인 글과 예제가 많아서 그대로 따라 하면 어긋날 수 있다. AI 에이전트도 3.x 방식으로 코드를 쓸 수 있으므로 구현 PR을 검토할 때 주의해야 한다.
-- 지원 기간이 짧아서 정기적으로 올리는 비용이 계속 든다. 올리는 일을 미루면 보안 패치를 받지 못한다.
+- 지원 기간이 짧아서 정기적으로 올리는 비용이 계속 든다. 올리는 일을 미루면 보안 패치를 받지 못한다. 4.1은 2027년 중반에 무료 지원이 끝나므로 구현이 쌓이기 전에 마이너 업그레이드를 한 번은 해 본다.
+- 4.1은 4.2보다 한 단계 아래라 4.2의 새 기능은 당분간 쓰지 못한다. 현재 스펙에는 영향이 없다.
 - Spring은 설정이 암묵적이라 "왜 동작하는지"를 설명하기 어려울 수 있다. `design.md`에 요청이 필터 → 컨트롤러 → 서비스 → 저장소를 지나는 흐름을 그림으로 넣고, 설명 게이트에서 묻는다.
 - JVM 서버는 작은 인스턴스에서 메모리와 기동 시간 비용이 든다. 지금은 문제가 아니고, 배포 환경(Q-08)에서 다시 본다.
 
@@ -96,15 +112,17 @@ Gradle의 스크립트 언어(Groovy DSL, Kotlin DSL)도 둘 다 지원된다. �
 
 - 데이터베이스, 데이터 접근 방식(JPA, jOOQ 등), 마이그레이션 도구, DB를 쓰는 통합 테스트 방식: 다음 ADR에서 정한다. 멀티테넌시 방식(Q-02)과 함께 봐야 한다.
 - 인증 방식(Q-01), 배포·실행 환경(Q-08), 규모 기준(Q-12): 이후 ADR에서 정한다.
+- 프론트엔드 빌드(React)를 Gradle과 같은 저장소와 같은 명령으로 묶을지: `design.md`에서 정한다.
 - 모듈 경계를 검사하는 도구(ArchUnit, Spring Modulith 등), 배치 도구(Quartz 등), 코드 포맷터와 정적 분석 도구: `design.md`에서 비교한 뒤 정한다.
 - 패키지 구조의 세부.
 
 ## 6. Owner 확인 (설명 게이트)
 
-Owner가 정할 것은 두 가지다. (1) Kotlin이 아니라 Java로 가는가, (2) Maven이 아니라 Gradle로 가는가, 그리고 Gradle이면 Groovy와 Kotlin 중 무엇인가.
+Owner가 2026-12-16에 정한 것: Spring Boot 4.1.x, Gradle. 아직 확인이 필요한 것: (1) Kotlin이 아니라 Java로 가는가, (2) Gradle 스크립트를 Groovy DSL로 쓰는가.
 
 - [ ] 왜 Java + Spring Boot인지 다른 대안(Kotlin, NestJS 등)과 비교해서 설명할 수 있다
-- [ ] 왜 Spring Boot 3.5가 아니라 4.x인지, 4.x를 쓰면 어떤 불편이 있는지 설명할 수 있다
+- [ ] 왜 Spring Boot 3.5나 4.2가 아니라 4.1인지, 4.1을 쓰면 어떤 불편이 있는지 설명할 수 있다
+- [ ] 왜 Maven이 아니라 Gradle인지, Gradle 스크립트 언어가 애플리케이션 언어와 별개라는 것을 설명할 수 있다
 - [ ] 왜 Java 25 LTS인지 설명할 수 있다
 - [ ] 이 ADR의 상태를 "채택됨"으로 바꿔도 된다
 
@@ -112,9 +130,13 @@ Owner가 정할 것은 두 가지다. (1) Kotlin이 아니라 Java로 가는가,
 
 - Spring Boot 4.0 시스템 요구사항: https://docs.spring.io/spring-boot/4.0/system-requirements.html
 - Spring Boot 4.0 이관 안내(Java 17 이상과 최신 LTS 권장, Jackson 3, 모듈로 나뉜 자동 설정): https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide
-- Spring Boot 4.2 시스템 요구사항(Java 26까지 호환): https://docs.spring.io/spring-boot/4.2/system-requirements.html
-- 최신 안정 버전이 4.2.0이라는 안내: https://docs.spring.io/spring-boot/4.1/upgrading.html
+- Spring Boot 4.1 시스템 요구사항(Java 17 이상, Java 27까지 호환, Gradle 8.14 이상과 9.x): https://docs.spring.io/spring-boot/4.1/system-requirements.html
+- Spring Boot 4.1.0 릴리스 공지(2026-06-10): https://spring.io/blog/2026/06/10/spring-boot-4/
+- Spring Boot 3.5.16 공지(3.5.x의 마지막 무료 릴리스): https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/
+- Spring Boot 3.5 지원 종료의 의미: https://www.herodevs.com/blog-posts/spring-boot-3-5-is-officially-end-of-life-here-is-what-that-means-for-teams-still-running-it
+- Kotlin DSL이 새 Gradle 빌드의 기본이 된 소식: https://blog.jetbrains.com/kotlin/2023/04/kotlin-dsl-is-the-default-for-new-gradle-builds/
+- 한 프로젝트에서 Groovy DSL과 Kotlin DSL을 섞어 모듈 단위로 옮길 수 있다는 안내: https://android-developers.googleblog.com/2023/04/kotlin-dsl-is-now-default-for-new-gradle-builds.html
 - Spring Boot 릴리스 주기와 지원 정책(6개월 주기, 마이너 최소 12개월): https://github.com/spring-projects/spring-boot/wiki/Supported-Versions
 - Spring Boot 3.5 지원 종료일(2026-06-30): https://www.herodevs.com/blog-posts/spring-boot-versions-eol-dates-and-latest-releases-april-2026
 
-버전별 정확한 지원 종료일은 2차 자료마다 다르다. 정확한 날짜는 채택 시점에 https://spring.io/projects/spring-boot#support 에서 다시 확인한다.
+버전별 정확한 지원 종료일은 spring.io의 프로젝트 페이지에 표로 나와 있지 않고 2차 자료마다 다르다(4.1은 2027년 6월 또는 7월). 정확한 날짜는 채택 시점에 https://enterprise.spring.io/lts-releases 와 spring.io의 지원 안내에서 다시 확인한다.
